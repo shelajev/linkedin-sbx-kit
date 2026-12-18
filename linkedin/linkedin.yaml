@@ -1,0 +1,19 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: LinkedIn follow-ups
+description: Use LinkedIn yourself and draft follow-ups with Codex from notes you share.
+licenses: [Apache-2.0]
+version: "0.1.0"
+requires:
+  - chromium
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - www.linkedin.com:443
+          - static.licdn.com:443
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./context.md

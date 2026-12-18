@@ -1,0 +1,13 @@
+schemaVersion: "1"
+name: linkedin-email
+agent: codex
+kits:
+  - source: docker.io/olegselajev241/sbx-chromium-display:2.2.3
+    args:
+      automation: "off"
+  - ./linkedin
+sandboxOptions:
+  display: true
+  skills: off
+  cpus: 2
+  memory: 4GiB
