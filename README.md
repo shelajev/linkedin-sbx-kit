@@ -38,4 +38,4 @@ For real follow-ups, summarize the commitments in your own words. Leave out priv
 
 ## Network access
 
-The LinkedIn kit adds `www.linkedin.com` and `static.licdn.com` on port 443. Every process in that sandbox shares these permissions. If a sign-in or verification step stalls, check `sbx policy log linkedin-email --type network` in another terminal. Use `linkedin-google` in place of `linkedin-email` if you ran the command with `google.yaml`.
+The LinkedIn kit adds `www.linkedin.com`, `static.licdn.com`, `media.licdn.com` and `dms.licdn.com` on port 443. Every process in that sandbox shares these permissions. If a sign-in or verification step stalls, check `sbx policy log linkedin-email --type network` in another terminal. Use `linkedin-google` in place of `linkedin-email` if you ran the command with `google.yaml`.

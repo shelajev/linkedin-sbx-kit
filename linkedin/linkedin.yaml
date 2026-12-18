@@ -14,6 +14,8 @@ capabilities:
         allow:
           - www.linkedin.com:443
           - static.licdn.com:443
+          - media.licdn.com:443
+          - dms.licdn.com:443
   - type: com.docker.sandbox/agent-context@1
     config:
       contentFile: ./context.md
