@@ -2,7 +2,7 @@
 schemaVersion: "3"
 kind: mixin
 displayName: A single-app browser for LinkedIn
-description: Browse LinkedIn yourself in a dedicated sandbox. Codex drafts follow-ups from your notes. Both sign-in quickstarts disable browser automation.
+description: Browse LinkedIn yourself in a dedicated sandbox. Codex drafts follow-ups from your notes. The email and Google sign-in quickstarts set automation=off.
 sourceUrl: https://github.com/shelajev/linkedin-sbx-kit
 licenses: [Apache-2.0]
 version: "0.1.0"
