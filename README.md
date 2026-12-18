@@ -1,14 +1,19 @@
-# LinkedIn follow-ups in Docker Sandboxes
+# A single-app browser for LinkedIn
 
-Who did I promise to introduce last week? I can check my conversations in LinkedIn and give Codex a few notes to turn into a follow-up list.
+This kit runs Chromium and Codex together in a Docker Sandbox. You get a dedicated browser profile for LinkedIn and an AI assistant in your terminal to help draft follow-ups. Your everyday browser and its logins stay separate. Codex can access files in the sandbox, including the new browser profile. Only run agents you trust with that session.
 
-You use Chromium yourself. Codex works from your notes in chat. The sandbox configurations set `automation=off`, so the Chromium kit skips browser tool registration and starts without a remote debugging port. [LinkedIn's rules](https://www.linkedin.com/help/linkedin/answer/a1341543) prohibit third-party tools that automate activity on the site.
+Both sign-in options below turn browser automation off (`automation=off`). You browse and send messages yourself, in line with [LinkedIn's rules on automated activity](https://www.linkedin.com/help/linkedin/answer/a1341543). If you want help remembering who you promised an introduction, give Codex a few notes in the terminal.
 
 ## Before you start
 
-You'll need Docker Sandboxes with Display support and access to Codex. Choose one sign-in method below. From the directory containing this README, run the matching command and review the plan.
+You'll need the [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) command-line tool (`sbx`) with Display support, Git and a [Codex login](https://developers.openai.com/codex/auth/). Check that `sbx create --help` lists `--display`, the experimental option that shows sandbox windows on your desktop. We tested on macOS with sbx 0.56. Download the kit and choose one sign-in method below.
 
-SBX starts Codex in your terminal and opens Chromium on your desktop. The kit supplies follow-up instructions to Codex automatically. Complete sign-in yourself in the sandbox browser. Keep passwords and verification codes out of chat.
+```sh
+git clone https://github.com/shelajev/linkedin-sbx-kit.git
+cd linkedin-sbx-kit
+```
+
+The first time you run either sign-in command below, `sbx` shows the sandbox configuration for approval. Once you approve, Codex starts in that terminal. If prompted, sign in to Codex there. Sign in to LinkedIn in the Chromium window that opens on your desktop. Keep passwords and verification codes out of chat. To return to the same sandbox later, run the same command from this directory.
 
 ## Email and LinkedIn password
 
@@ -16,7 +21,7 @@ SBX starts Codex in your terminal and opens Chromium on your desktop. The kit su
 sbx env run .
 ```
 
-In `linkedin-email`, open https://www.linkedin.com/login and enter your email address and LinkedIn password. Use this option even with a Gmail address if you normally enter a separate LinkedIn password.
+This creates a sandbox called `linkedin-email`. Open https://www.linkedin.com/login in its Chromium window and enter your email address and LinkedIn password. Use this option even with a Gmail address if you normally enter a separate LinkedIn password.
 
 ## Continue with Google
 
@@ -26,7 +31,7 @@ If you use the [Continue with Google button](https://www.linkedin.com/help/linke
 sbx env run . google.yaml
 ```
 
-This creates a separate sandbox called `linkedin-google` and adds the Google Sign-in kit. Open https://www.linkedin.com/login, choose Continue with Google and complete sign-in yourself. The Google kit allows connections to Google Accounts. It does not grant access to your Gmail inbox.
+This creates a sandbox called `linkedin-google`. The command automatically adds the Google Sign-in kit so Chromium can reach Google Accounts. Open https://www.linkedin.com/login in the sandbox browser and choose Continue with Google. Google and LinkedIn use the same Chromium profile in `linkedin-google`. Codex can access session data for both accounts there.
 
 ## Try a follow-up
 
@@ -36,6 +41,14 @@ Use this fictional example in Codex, even without signing in.
 
 For real follow-ups, summarize the commitments in your own words. Leave out private conversations and identifying details. Anything you paste into chat may reach your model provider. Review the drafts and send them yourself.
 
+## Why does the configuration specify `automation=off`?
+
+The [Chromium kit](https://github.com/shelajev/chromium-display-sbx-kit) defaults to `agent`. That mode and `advanced` both give Codex tools to read and interact with pages. Keep the explicit `off` setting in `sbxenv.yaml` for LinkedIn. Removing it would enable those tools.
+
+With `off`, the kit skips browser tools and starts Chromium without a remote debugging port. Codex still has shell access inside the sandbox, so you can ask it to reopen the window if you close it.
+
 ## Network access
 
-The LinkedIn kit adds `linkedin.com`, `www.linkedin.com`, `static.licdn.com`, `media.licdn.com` and `dms.licdn.com` on port 443. Every process in that sandbox shares these permissions. If a sign-in or verification step stalls, check `sbx policy log linkedin-email --type network` in another terminal. Use `linkedin-google` in place of `linkedin-email` if you ran the command with `google.yaml`.
+By default, Docker Sandboxes blocks connections unless a rule allows them. This kit keeps existing permissions, including access to the Codex model provider. It adds `linkedin.com`, `www.linkedin.com`, `static.licdn.com`, `media.licdn.com` and `dms.licdn.com` on port 443. Every process in that sandbox shares these permissions.
+
+If sign-in stalls, run `sbx policy log linkedin-email --type network` in another terminal to see which connections were blocked. Use `linkedin-google` in place of `linkedin-email` if you ran the command with `google.yaml`. If a required site is missing, [report the blocked hostname](https://github.com/shelajev/linkedin-sbx-kit/issues) without including URLs, logs or account details.

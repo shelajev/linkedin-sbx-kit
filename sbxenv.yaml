@@ -2,7 +2,7 @@ schemaVersion: "1"
 name: linkedin-email
 agent: codex
 kits:
-  - source: docker.io/olegselajev241/sbx-chromium-display:2.2.3
+  - source: docker.io/olegselajev241/sbx-chromium-display:2.2.4
     args:
       automation: "off"
   - ./linkedin

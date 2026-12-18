@@ -1,8 +1,9 @@
 # syntax=docker/sandbox-kit:3
 schemaVersion: "3"
 kind: mixin
-displayName: LinkedIn follow-ups
-description: Use LinkedIn yourself and draft follow-ups with Codex from notes you share.
+displayName: A single-app browser for LinkedIn
+description: Browse LinkedIn yourself in a dedicated sandbox. Codex drafts follow-ups from your notes. Both sign-in quickstarts disable browser automation.
+sourceUrl: https://github.com/shelajev/linkedin-sbx-kit
 licenses: [Apache-2.0]
 version: "0.1.0"
 requires:
