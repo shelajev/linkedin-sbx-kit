@@ -16,8 +16,8 @@ Use this even with a Gmail address if you enter a separate LinkedIn password.
 
 ```sh
 sbx create codex --name linkedin-email --display --skills off --kit-arg automation=off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 \
-  --kit docker.io/olegselajev241/sbx-linkedin:0.1.1 && sbx run --name linkedin-email
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.6 \
+  --kit docker.io/olegselajev241/sbx-linkedin:0.1.2 && sbx run --name linkedin-email
 ```
 
 ### Continue with Google
@@ -26,8 +26,8 @@ The Google Sign-in kit allows the sandbox to reach Google Accounts for sign-in. 
 
 ```sh
 sbx create codex --name linkedin-google --display --skills off --kit-arg automation=off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 --kit docker.io/olegselajev241/sbx-google-signin:0.2.3 \
-  --kit docker.io/olegselajev241/sbx-linkedin:0.1.1 && sbx run --name linkedin-google
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.6 --kit docker.io/olegselajev241/sbx-google-signin:0.2.4 \
+  --kit docker.io/olegselajev241/sbx-linkedin:0.1.2 && sbx run --name linkedin-google
 ```
 
 To return later, run just `sbx run --name linkedin-email` or `sbx run --name linkedin-google`.
