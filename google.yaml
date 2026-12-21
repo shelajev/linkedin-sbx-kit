@@ -1,4 +1,4 @@
 schemaVersion: "1"
 name: linkedin-google
 kits:
-  - docker.io/olegselajev241/sbx-google-signin:0.2.2
+  - docker.io/olegselajev241/sbx-google-signin:0.2.3

@@ -1,8 +1,8 @@
 # A single-app browser for LinkedIn
 
-This kit runs Chromium and Codex together in a Docker Sandbox. You get a dedicated browser profile for LinkedIn and an AI assistant in your terminal to help draft follow-ups. Your everyday browser and its logins stay separate. Codex can access files in the sandbox, including the new browser profile. Only run agents you trust with that session.
+This kit runs Chromium and Codex together in a Docker Sandbox. You get a dedicated browser profile for LinkedIn and an AI assistant in your terminal. Your everyday browser and its logins stay separate. Codex can access files in the sandbox, including the new browser profile. Only run agents you trust with that session.
 
-Both sign-in options below turn browser automation off (`automation=off`). You browse and send messages yourself, in line with [LinkedIn's rules on automated activity](https://www.linkedin.com/help/linkedin/answer/a1341543). If you want help remembering who you promised an introduction, give Codex a few notes in the terminal.
+Both sign-in options below turn browser automation off (`automation=off`). You browse and send messages yourself, in line with [LinkedIn's rules on automated activity](https://www.linkedin.com/help/linkedin/answer/a1341543).
 
 ## Start LinkedIn
 
@@ -17,7 +17,7 @@ Use this even with a Gmail address if you enter a separate LinkedIn password.
 ```sh
 sbx create codex --name linkedin-email --display --skills off --kit-arg automation=off \
   --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 \
-  --kit docker.io/olegselajev241/sbx-linkedin:0.1.0 && sbx run --name linkedin-email
+  --kit docker.io/olegselajev241/sbx-linkedin:0.1.1 && sbx run --name linkedin-email
 ```
 
 ### Continue with Google
@@ -26,19 +26,11 @@ The Google Sign-in kit allows the sandbox to reach Google Accounts for sign-in. 
 
 ```sh
 sbx create codex --name linkedin-google --display --skills off --kit-arg automation=off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 --kit docker.io/olegselajev241/sbx-google-signin:0.2.2 \
-  --kit docker.io/olegselajev241/sbx-linkedin:0.1.0 && sbx run --name linkedin-google
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 --kit docker.io/olegselajev241/sbx-google-signin:0.2.3 \
+  --kit docker.io/olegselajev241/sbx-linkedin:0.1.1 && sbx run --name linkedin-google
 ```
 
 To return later, run just `sbx run --name linkedin-email` or `sbx run --name linkedin-google`.
-
-## Try a follow-up
-
-Use this fictional example in Codex, even without signing in to LinkedIn.
-
-> I promised to introduce Alex to Sam on Friday. I already sent Jo the slides. I also owe Pat a link to the recording. What do I still owe people? Suggest a short message for each open item. Leave everything in chat.
-
-For real follow-ups, summarize the commitments in your own words. Leave out private conversations and identifying details. Anything you paste into chat may reach your model provider. Review the drafts and send them yourself.
 
 ## Why does the configuration specify `automation=off`?
 

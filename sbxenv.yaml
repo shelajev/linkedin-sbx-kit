@@ -5,7 +5,7 @@ kits:
   - source: docker.io/olegselajev241/sbx-chromium-display:2.2.5
     args:
       automation: "off"
-  - docker.io/olegselajev241/sbx-linkedin:0.1.0
+  - docker.io/olegselajev241/sbx-linkedin:0.1.1
 sandboxOptions:
   display: true
   skills: off
