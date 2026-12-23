@@ -1,7 +1,6 @@
 name: Build and release LinkedIn
 
 on:
-  pull_request:
   push:
     branches: [main]
     tags: ['v*']
